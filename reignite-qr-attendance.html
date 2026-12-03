@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REIGNITE Attendance &amp; PDU Automation | Hitesh Nagpal</title>
+<meta name="description" content="REIGNITE workshop attendance tracking and PDU email automation case study.">
+<style>
+:root{
+  --bg:#FFFBF3; --surface:#FFFFFF; --soft:#FFF2DA; --text:#2A2118;
+  --muted:#705F4F; --primary:#3C2C19; --accent:#6B4B22; --border:#E9DDCB;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+.container{width:min(1180px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(255,251,243,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+nav{min-height:72px;display:flex;justify-content:space-between;align-items:center;gap:24px}
+.brand{font-weight:800;color:var(--primary)}
+.menu{display:flex;gap:24px;font-weight:600}
+.menu a:hover{color:var(--accent)}
+.hero{padding:84px 0 70px;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+h1,h2,h3,h4{color:var(--primary);line-height:1.15;margin-top:0}
+h1{font-size:clamp(3rem,7vw,5.4rem);letter-spacing:-.05em;margin-bottom:12px}
+h2{font-size:clamp(2rem,4vw,3.2rem);letter-spacing:-.035em}
+.hero h2{font-size:clamp(1.3rem,2.5vw,2rem)}
+.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.lead{font-size:1.08rem;color:var(--muted)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{padding:13px 20px;border-radius:12px;border:1px solid var(--primary);font-weight:750;display:inline-flex;align-items:center;justify-content:center}
+.btn.primary{background:var(--primary);color:#fff}
+.btn.secondary{background:transparent;color:var(--primary)}
+.hero-box{background:#fff;border:1px solid var(--border);border-radius:24px;padding:20px}
+.hero-box .top{background:var(--soft);border-radius:16px;padding:20px;margin-bottom:12px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.metric{border:1px solid var(--border);border-radius:14px;padding:14px;background:#fff}
+.metric b{display:block;color:var(--primary);font-size:1.15rem}
+.metric span{font-size:.82rem;color:var(--muted)}
+section{padding:72px 0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:30px}
+.section-head p{max-width:500px;color:var(--muted);margin:0}
+.projects{display:grid;grid-template-columns:2fr 1fr 1fr;gap:18px}
+.card{background:#fff;border:1px solid var(--border);border-radius:18px;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(60,44,25,.09)}
+.card-link-wrap{display:block;height:100%}
+.media{aspect-ratio:16/10;background:var(--soft);overflow:hidden}
+.media img{width:100%;height:100%;object-fit:cover}
+.placeholder{height:100%;display:grid;place-items:center;padding:24px;text-align:center;color:var(--accent);font-weight:800}
+.card-body{padding:22px}
+.tag{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--accent)}
+.card h3{margin:8px 0 10px}
+.card p{color:var(--muted)}
+.card-cta{font-weight:800;color:var(--primary)}
+.dark{background:var(--primary);color:#fff}
+.dark h2,.dark h3{color:#fff}
+.cap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cap{padding:20px;border:1px solid rgba(255,255,255,.18);border-radius:16px}
+.cap p{color:#E8DDCE}
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px}
+.about p{color:var(--muted)}
+.exp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.exp-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px}
+.exp-card .role{font-weight:800;color:var(--primary)}
+.exp-card .org{color:var(--accent);font-weight:700}
+.exp-card .dates{font-size:.84rem;color:var(--muted);margin:4px 0 10px}
+.exp-card p{color:var(--muted);font-size:.92rem;margin:0}
+.cred-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cred{background:var(--soft);border:1px solid var(--border);border-radius:16px;padding:22px}
+.contact-box{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.contact-link{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:#fff;border-radius:12px;padding:12px 16px;font-weight:800;color:var(--primary)}
+footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted)}
+
+.project-page{padding:52px 0 80px}
+.back{display:inline-block;margin-bottom:24px;color:var(--accent);font-weight:800}
+.project-hero{margin-bottom:34px}
+.project-hero h1{font-size:clamp(2.4rem,5vw,4.7rem);max-width:980px}
+.project-sub{font-size:1.12rem;color:var(--muted);max-width:780px}
+.project-image{margin:34px 0 42px;border-radius:20px;overflow:hidden;border:1px solid var(--border);background:#fff}
+.project-image img{width:100%;height:auto}
+.project-grid{display:grid;grid-template-columns:.78fr 1.22fr;gap:30px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:24px}
+.panel p,.panel li{color:var(--muted)}
+.panel ul{padding-left:20px}
+.content-block{margin-bottom:34px}
+.content-block p,.content-block li{color:var(--muted)}
+.story{background:var(--soft);border:1px solid var(--border);border-radius:18px;padding:24px;margin:26px 0}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 0}
+.flow-step{background:#fff;border:1px solid var(--border);padding:10px 13px;border-radius:10px;font-size:.9rem;font-weight:700;color:var(--primary)}
+.flow-arrow{color:var(--accent);font-weight:900}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.test-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px}
+.test-card h4{margin-bottom:8px}
+.test-card p{margin:0;color:var(--muted);font-size:.92rem}
+.impact{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.impact div{background:#fff;border:1px solid var(--border);border-radius:16px;padding:22px}
+.impact b{display:block;font-size:2rem;color:var(--primary)}
+.impact span{color:var(--muted)}
+.note{font-size:.92rem;color:var(--muted);border-left:3px solid var(--accent);padding-left:16px}
+
+/* Privacy-first contextual assistant */
+.chat-launcher{
+  position:fixed;right:22px;bottom:22px;z-index:60;border:0;border-radius:999px;padding:14px 18px;
+  background:var(--primary);color:#fff;font-weight:800;box-shadow:0 12px 30px rgba(60,44,25,.22);cursor:pointer
+}
+.chat-panel{
+  position:fixed;right:22px;bottom:82px;z-index:59;width:min(410px,calc(100% - 24px));max-height:74vh;
+  background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:0 18px 50px rgba(60,44,25,.18);
+  display:none;overflow:hidden
+}
+.chat-panel.open{display:flex;flex-direction:column}
+.chat-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding:16px 16px 12px;background:var(--soft);border-bottom:1px solid var(--border)}
+.chat-title{font-weight:850;color:var(--primary)}
+.chat-sub{font-size:.79rem;color:var(--muted);margin-top:3px}
+.chat-close{border:1px solid var(--border);background:#fff;color:var(--primary);width:38px;height:38px;border-radius:10px;font-size:20px;cursor:pointer}
+.chat-privacy{font-size:.76rem;line-height:1.4;color:var(--muted);padding:10px 14px;border-bottom:1px solid var(--border);background:#fff}
+.chat-messages{padding:14px;display:flex;flex-direction:column;gap:10px;overflow:auto;min-height:240px}
+.chat-msg{max-width:90%;padding:10px 12px;border-radius:13px;font-size:.92rem;white-space:pre-wrap}
+.chat-msg.bot{align-self:flex-start;background:var(--soft);color:var(--text)}
+.chat-msg.user{align-self:flex-end;background:var(--primary);color:#fff}
+.chat-msg a{font-weight:800;color:var(--accent)}
+.chat-chips{padding:0 14px 10px;display:flex;gap:8px;flex-wrap:wrap}
+.chat-chip{border:1px solid var(--border);background:#fff;color:var(--primary);border-radius:999px;padding:7px 10px;font-size:.78rem;font-weight:700;cursor:pointer}
+.chat-form{padding:12px;border-top:1px solid var(--border);display:flex;gap:8px;background:#fff}
+.chat-input{min-width:0;flex:1;border:1px solid var(--border);border-radius:10px;padding:11px 12px;font:inherit;color:var(--text);background:#fff}
+.chat-send{border:0;border-radius:10px;padding:0 14px;background:var(--primary);color:#fff;font-weight:800;cursor:pointer}
+.chat-launcher:focus,.chat-close:focus,.chat-send:focus,.chat-chip:focus,.chat-input:focus{outline:3px solid rgba(107,75,34,.26);outline-offset:2px}
+
+@media(max-width:900px){
+  .hero,.about,.project-grid{grid-template-columns:1fr}
+  .projects{grid-template-columns:1fr 1fr}
+  .projects .card:first-child{grid-column:1/-1}
+  .cap-grid,.impact,.cred-grid{grid-template-columns:1fr 1fr}
+  .exp-grid{grid-template-columns:1fr 1fr}
+  .menu{display:none}
+}
+@media(max-width:620px){
+  .container{width:min(100% - 24px,1180px)}
+  .projects,.cap-grid,.impact,.metrics,.test-grid,.exp-grid,.cred-grid{grid-template-columns:1fr}
+  .section-head{display:block}
+  .section-head p{margin-top:12px}
+  .hero{padding-top:48px}
+  .chat-launcher{right:12px;bottom:12px}
+  .chat-panel{right:12px;bottom:72px;width:calc(100% - 24px);max-height:76vh}
+}
+
+/* Loblaw project visual */
+.loblaw-visual{
+  height:100%;min-height:210px;padding:20px;
+  background:linear-gradient(180deg,#ffffff 0%,#f8f7f3 100%);
+  display:flex;flex-direction:column;justify-content:space-between;gap:16px
+}
+.loblaw-visual-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.loblaw-visual-title{font-weight:850;color:var(--primary);font-size:1.02rem}
+.loblaw-visual-sub{font-size:.75rem;color:var(--muted);margin-top:2px}
+.loblaw-badge{font-size:.7rem;font-weight:800;border:1px solid var(--border);border-radius:999px;padding:5px 8px;color:var(--accent);white-space:nowrap}
+.loblaw-kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.loblaw-kpi{border:1px solid var(--border);background:#fff;border-radius:12px;padding:12px}
+.loblaw-kpi b{display:block;font-size:1.35rem;color:var(--primary);line-height:1.1}
+.loblaw-kpi span{font-size:.72rem;color:var(--muted)}
+.progress-line{height:8px;border-radius:99px;background:#eee8dd;overflow:hidden;margin-top:8px}
+.progress-fill{height:100%;width:95%;background:var(--accent);border-radius:99px}
+.loblaw-mini-flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.68rem;font-weight:700;color:var(--muted)}
+.loblaw-mini-flow i{font-style:normal;color:var(--accent)}
+.project-summary-visual{border:1px solid var(--border);background:#fff;border-radius:20px;padding:26px;margin:32px 0 42px}
+.project-summary-top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:22px}
+.project-summary-top p{margin:6px 0 0;color:var(--muted)}
+.project-summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.project-summary-kpi{background:var(--soft);border:1px solid var(--border);border-radius:14px;padding:18px}
+.project-summary-kpi b{display:block;font-size:1.65rem;color:var(--primary)}
+.project-summary-kpi span{font-size:.82rem;color:var(--muted)}
+.project-summary-foot{margin-top:16px;font-size:.78rem;color:var(--muted)}
+.chat-contact-cta{display:inline-block;margin-top:9px;font-weight:800;color:var(--accent)!important}
+@media(max-width:700px){.project-summary-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:430px){.project-summary-grid{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<header>
+<nav class="container">
+<a class="brand" href="index.html">Hitesh Nagpal | Project Portfolio</a>
+<div class="menu">
+<a href="index.html">Home</a>
+<a href="index.html#projects">Projects</a>
+<a href="index.html#experience">Experience</a>
+<a href="index.html#about">About</a>
+<a href="index.html#resume">Resume</a>
+<a href="index.html#contact">Contact</a>
+</div>
+</nav>
+</header>
+
+<main class="container project-page"><a class="back" href="index.html#projects">← Back to Featured Projects</a><div class="project-hero"><div class="eyebrow">Business Analysis · Workflow Automation</div><h1>PMI Manitoba REIGNITE Workshop Attendance Tracking &amp; PDU Email Automation</h1><p class="project-sub">Session-specific QR sign-in forms and automated PDU information emails for 14 conference sessions.</p></div><div class="project-summary-visual"><div class="eyebrow">Illustrative workflow</div><h2>Workshop-specific attendance</h2><div class="project-summary-grid"><div class="project-summary-kpi"><b>14</b><span>Conference sessions</span></div><div class="project-summary-kpi"><b>QR</b><span>Digital sign-in</span></div><div class="project-summary-kpi"><b>PDU</b><span>Automated participant email</span></div></div><div class="flow"><div class="flow-step">Concurrent workshops</div><div class="flow-arrow">→</div><div class="flow-step">Session QR sign-in</div><div class="flow-arrow">→</div><div class="flow-step">Record attendance</div><div class="flow-arrow">→</div><div class="flow-step">Email PDU information</div></div><p class="note">Illustrative workflow, not an internal screenshot or active QR code.</p></div><div class="project-grid"><aside class="panel"><h3>Project Snapshot</h3><p><strong>Organization:</strong> PMI Manitoba</p><p><strong>Role:</strong> Business Data Analyst (Volunteer)</p><p><strong>Scope:</strong> 14 conference sessions</p><p><strong>Deliverable:</strong> QR sign-in forms and PDU email workflow</p></aside><div><div class="content-block"><h2>Business Problem</h2><p>Multiple workshops ran at the same time during the REIGNITE conference. Organizers needed to distinguish which workshops each participant attended and communicate the associated Professional Development Units (PDUs).</p></div><div class="content-block"><h2>Objective</h2><p>Capture session-specific attendance through QR sign-in forms and trigger an email containing the relevant PDU information.</p></div><div class="content-block"><h2>My Contribution</h2><ul><li>Designed QR-based sign-in forms covering 14 conference sessions.</li><li>Structured workshop-specific attendance tracking for concurrent sessions.</li><li>Incorporated automated email triggers to provide participants with PDU information.</li></ul></div><div class="content-block"><h2>Business Value</h2><p>The solution supports workshop-level attendance records, reduces reliance on manual communication and provides participants with relevant PDU information. No measured time savings or attendance totals are claimed.</p></div><p class="note">No participant records, live forms, working QR codes or confidential event data are published.</p></div></div></main>
+
+<footer><div class="container">© 2026 Hitesh Nagpal · Project Portfolio</div></footer>
+<button class="chat-launcher" id="portfolioChatLauncher" type="button" aria-controls="portfolioChatPanel" aria-expanded="false">💬 Ask about my experience</button>
+<section class="chat-panel" id="portfolioChatPanel" aria-label="Hitesh portfolio assistant">
+  <div class="chat-head">
+    <div>
+      <div class="chat-title">Hitesh's Portfolio Assistant</div>
+      <div class="chat-sub">Projects, experience, skills, tools, and credentials</div>
+    </div>
+    <button class="chat-close" id="portfolioChatClose" type="button" aria-label="Close portfolio assistant">×</button>
+  </div>
+  <div class="chat-privacy">Privacy-first: your questions stay in this browser tab. No external AI service or saved chat history. Chat questions are not transmitted; optional website analytics are separate.</div>
+  <div class="chat-messages" id="portfolioChatMessages" aria-live="polite"></div>
+  <div class="chat-chips" aria-label="Suggested questions">
+    <button class="chat-chip" type="button">What business analysis experience does Hitesh have?</button>
+    <button class="chat-chip" type="button">What tools has he used?</button>
+    <button class="chat-chip" type="button">Tell me about the REIGNITE project.</button>
+    <button class="chat-chip" type="button">What certifications does he have?</button>
+  </div>
+  <form class="chat-form" id="portfolioChatForm">
+    <input class="chat-input" id="portfolioChatInput" type="text" maxlength="350" placeholder="Ask about Hitesh's experience…" aria-label="Ask about Hitesh's experience">
+    <button class="chat-send" type="submit">Send</button>
+  </form>
+</section>
+<script src="portfolio-assistant.js?v=202612" defer></script>
+
+<script src="analytics-config.js"></script>
+<script>
+(() => {
+  const token = (window.PORTFOLIO_ANALYTICS_TOKEN || "").trim();
+  if (!token || token === "PASTE_CLOUDFLARE_SITE_TOKEN_HERE") return;
+  const s = document.createElement("script");
+  s.defer = true;
+  s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  s.setAttribute("data-cf-beacon", JSON.stringify({token}));
+  document.head.appendChild(s);
+})();
+</script>
+
+</body>
+</html>
